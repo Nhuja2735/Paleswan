@@ -1,0 +1,161 @@
+.teamContainer {
+    min-height: 100vh;
+}
+
+.pageHeader {
+    background-color: var(--primary-light);
+    padding: 6rem 0;
+    text-align: center;
+    border-bottom: 4px solid var(--primary);
+}
+
+.title {
+    font-size: 3.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 1.25rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.teamCard {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.teamCard:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.avatarPlaceholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-light) 0%, #ffc0c8 100%);
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid white;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    z-index: 1;
+}
+
+.teamCard::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background-color: var(--accent);
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+    z-index: 0;
+}
+
+.avatarIcon {
+    font-size: 3.5rem;
+    color: var(--primary);
+}
+
+.memberInfo {
+    position: relative;
+    z-index: 1;
+}
+
+.memberName {
+    font-size: 1.5rem;
+    color: var(--foreground);
+    margin-bottom: 0.25rem;
+}
+
+.memberRole {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.memberBio {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.socialLinks {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+}
+
+.socialIcon {
+    font-size: 1.25rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.socialIcon:hover {
+    color: var(--primary);
+    transform: scale(1.2);
+}
+
+.volunteerCta {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: white;
+    padding: 4rem 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.volunteerCta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.volunteerCta p {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.volunteerCta .btn {
+    background-color: white;
+    color: var(--primary);
+    border: none;
+}
+
+.volunteerCta .btn:hover {
+    background-color: var(--accent);
+    color: var(--primary-hover);
+}

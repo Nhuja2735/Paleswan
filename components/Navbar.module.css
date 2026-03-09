@@ -1,0 +1,128 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--background);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.navContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icon {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.brandName {
+    font-family: var(--font-outfit), sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+}
+
+.navMenu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navLink {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--foreground);
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.navLink:hover::after,
+.navLink:active::after {
+    width: 100%;
+}
+
+.donateBtn::after {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.5rem;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--foreground);
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .navMenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--background);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        box-shadow: var(--shadow-md);
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        border-top: 1px solid var(--border);
+    }
+
+    .navMenuOpen {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .barOpenTop {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .barOpenMid {
+        opacity: 0;
+    }
+
+    .barOpenBot {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
