@@ -1,3 +1,5 @@
+import { Seo } from '@/components/ui/Seo'
+
 /**
  * Reproduces the default Next.js App Router 404 the original site showed (it had no custom
  * not-found page), including its inline styles and the <style> block that overrides the body colours.
@@ -19,6 +21,7 @@ export default function NotFound() {
         justifyContent: 'center',
       }}
     >
+      <Seo title="404: This page could not be found." path="/404" noindex />
       <div>
         <style>{nextErrorStyles}</style>
         <h1

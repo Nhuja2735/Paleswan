@@ -2,11 +2,17 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
+import { Seo } from '@/components/ui/Seo'
 import { programRecords } from '@/data/programs'
 
 export default function Programs() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Program Records | Paleswan"
+        description="A record of programs we have supported and organized."
+        path="/programs"
+      />
       <PageHeader
         title="Program Records"
         subtitle="Programs we have supported and organized"

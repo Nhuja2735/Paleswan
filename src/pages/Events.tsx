@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
+import { Seo } from '@/components/ui/Seo'
 import { events } from '@/data/events'
 import { cn } from '@/lib/cn'
 
@@ -15,6 +16,11 @@ function placeholderGradient(position: number): string {
 export default function Events() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Events Gallery | Paleswan"
+        description="Glimpses of our recent events, cultural shows, and community activities."
+        path="/events"
+      />
       <PageHeader title="Events Gallery" subtitle="Moments of impact and joy" />
 
       <Section>

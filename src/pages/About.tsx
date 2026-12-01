@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Container } from '@/components/ui/Container'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
+import { Seo } from '@/components/ui/Seo'
 import { stats } from '@/data/stats'
 import { cn } from '@/lib/cn'
 
@@ -23,6 +24,11 @@ const paragraphClasses = 'mb-6 text-lg leading-loose text-muted'
 export default function About() {
   return (
     <div className="min-h-screen">
+      <Seo
+        title="About Us | Paleswan"
+        description="Our organization story, mission, and the impact we are making in Nepal."
+        path="/about"
+      />
       <PageHeader title="About Paleswan" subtitle="Our Story & Mission" titleClassName="max-laptop:text-5xl" />
 
       <Section>

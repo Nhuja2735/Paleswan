@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
+import { Seo } from '@/components/ui/Seo'
 import { team } from '@/data/team'
 
 const socialIconClasses =
@@ -10,6 +11,7 @@ const socialIconClasses =
 export default function Team() {
   return (
     <div className="min-h-screen">
+      <Seo title="Our Team | Paleswan" description="Meet the dedicated team behind Paleswan." path="/team" />
       <PageHeader title="Meet Our Team" subtitle="The heart and soul behind Paleswan" />
 
       <Section>
