@@ -5,9 +5,8 @@ import { cn } from '@/lib/cn'
 /**
  * - primary: the original `.btn .btn-primary`
  * - secondary: `.btn .btn-secondary`
- * - inverse: `.btn .btn-primary` inside the red Team CTA, where a module rule turned it white
  */
-export type ButtonVariant = 'primary' | 'secondary' | 'inverse'
+export type ButtonVariant = 'primary' | 'secondary'
 /** `block` = the contact form's full-width submit button (`.submitBtn`). */
 export type ButtonSize = 'default' | 'block'
 
@@ -28,8 +27,6 @@ const base = 'inline-flex cursor-pointer items-center justify-center rounded fon
 const variants: Record<ButtonVariant, string> = {
   primary: 'border-none bg-brand text-white hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-brand',
   secondary: 'border border-brand bg-transparent text-brand hover:bg-brand-light',
-  inverse:
-    'border-none bg-white text-brand hover:-translate-y-0.5 hover:bg-accent hover:text-brand-hover hover:shadow-brand',
 }
 
 const sizes: Record<ButtonSize, string> = {

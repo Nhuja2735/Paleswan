@@ -43,8 +43,9 @@ export default function Team() {
             <p className="mb-8 text-lg opacity-90">
               We&apos;re always looking for passionate volunteers to help us drive social transformation.
             </p>
-            {/* A plain <a> (full page load), exactly as in the original. */}
-            <Button href="/contact" variant="inverse">
+            {/* A plain <a> (full page load), exactly as in the original. The original stylesheet tried to
+                turn this button white, but CSS Modules hashed its `.btn` selector, so it never applied. */}
+            <Button href="/contact">
               Become a Volunteer
             </Button>
           </div>

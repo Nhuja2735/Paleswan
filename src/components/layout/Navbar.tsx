@@ -34,7 +34,7 @@ export default function Navbar() {
             alt="Paleswan Logo"
             width={220}
             height={80}
-            className="object-contain"
+            className="object-contain text-transparent"
             fetchPriority="high"
           />
         </Link>

@@ -28,7 +28,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-16 border-t-4 border-brand bg-brand-light pt-16 text-foreground">
-      <Container className="mb-12 grid grid-cols-[2fr_1fr_1fr] gap-12 max-tablet:grid-cols-[1fr] max-tablet:gap-8">
+      <Container className="grid grid-cols-[2fr_1fr_1fr] gap-12 max-tablet:grid-cols-[1fr] max-tablet:gap-8">
         <div>
           <Link to="/" className="mb-4 flex items-center gap-2">
             <img
@@ -36,7 +36,7 @@ export default function Footer() {
               alt="Paleswan Logo"
               width={200}
               height={70}
-              className="object-contain"
+              className="object-contain text-transparent"
               loading="lazy"
               decoding="async"
             />
