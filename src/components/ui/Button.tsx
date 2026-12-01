@@ -2,12 +2,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
 import { cn } from '@/lib/cn'
 
-/**
- * - primary: the original `.btn .btn-primary`
- * - secondary: `.btn .btn-secondary`
- */
 export type ButtonVariant = 'primary' | 'secondary'
-/** `block` = the contact form's full-width submit button (`.submitBtn`). */
 export type ButtonSize = 'default' | 'block'
 
 interface StyleProps {
@@ -38,7 +33,6 @@ function buttonClasses({ variant = 'primary', size = 'default', className }: Sty
   return cn(base, variants[variant], sizes[size], className)
 }
 
-/** Renders a router <Link> when given `to`, a plain <a> when given `href`, otherwise a <button>. */
 export function Button(props: ButtonProps) {
   if ('to' in props && props.to !== undefined) {
     const { variant, size, className, ...rest } = props

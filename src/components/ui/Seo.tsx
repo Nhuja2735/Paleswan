@@ -4,22 +4,13 @@ import { siteConfig } from '@/config/site'
 import { absoluteUrl } from '@/lib/url'
 
 interface SeoProps {
-  /** Full document title. Defaults to the site-wide title. */
   title?: string
   description?: string
-  /** Route path, e.g. `/about`. Used for canonical and og:url. */
   path: string
-  /** For error pages: adds `noindex` and skips the canonical. */
   noindex?: boolean
-  /** Extra head tags, e.g. JSON-LD. */
   children?: ReactNode
 }
 
-/**
- * Per-route head tags. Uses vite-react-ssg's <Head> (react-helmet-async) because React 19's
- * native <title>/<meta> hoisting only reaches <head> when React renders the whole document;
- * here it renders into #root, so native tags would end up in <body> in the prerendered HTML.
- */
 export function Seo({
   title = siteConfig.defaultTitle,
   description = siteConfig.defaultDescription,

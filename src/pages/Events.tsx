@@ -6,7 +6,6 @@ import { Seo } from '@/components/ui/Seo'
 import { events } from '@/data/events'
 import { cn } from '@/lib/cn'
 
-/** Same cycle as the original `:nth-child(even)` / `:nth-child(3n)` rules (3n wins when both match). */
 function placeholderGradient(position: number): string {
   if (position % 3 === 0) return 'from-gold-soft to-neutral-soft'
   if (position % 2 === 0) return 'from-brand-light to-border'

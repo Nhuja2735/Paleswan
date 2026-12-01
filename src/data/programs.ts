@@ -1,6 +1,5 @@
 import type { ProgramRecord } from '@/types'
 
-// Fill in your program records here
 export const programRecords: ProgramRecord[] = [
   {
     id: 'record-1',

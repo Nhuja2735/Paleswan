@@ -1,6 +1,5 @@
 import type { TeamMember } from '@/types'
 
-// Committee slots. Fill in `name` when known; the card shows the position until then.
 export const team: TeamMember[] = [
   { id: 'immediate-past-president', position: 'Immediate Past President', name: '' },
   { id: 'president', position: 'President', name: '' },

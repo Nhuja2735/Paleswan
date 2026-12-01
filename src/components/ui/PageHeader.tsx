@@ -4,11 +4,9 @@ import { cn } from '@/lib/cn'
 interface PageHeaderProps {
   title: string
   subtitle: string
-  /** Pages shrank the title at different breakpoints (or not at all), so each passes its own override. */
   titleClassName?: string
 }
 
-/** The pink banner with a red bottom border at the top of every inner page. */
 export function PageHeader({ title, subtitle, titleClassName }: PageHeaderProps) {
   return (
     <header className="border-b-4 border-brand bg-brand-light py-24 text-center">

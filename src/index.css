@@ -1,24 +1,13 @@
-/*
- * Tailwind v4, CSS-first. Preflight is deliberately NOT imported: the original site
- * relied on browser defaults plus a tiny reset (see @layer base below), and preflight
- * would change line-heights, heading sizes, button and image defaults.
- */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
-
-/* The original CSS applied :hover on every device. Tailwind v4 wraps hover in
-   @media (hover: hover) by default, so restore the plain behaviour. */
 @custom-variant hover (&:hover);
 
-/* Desktop-first breakpoints, copied 1:1 from the original `@media (max-width: …)` rules.
-   They are inclusive (≤), which a @theme `--breakpoint-*` (always `width < x`) can't express. */
 @custom-variant max-laptop (@media (max-width: 968px));
 @custom-variant max-tablet (@media (max-width: 768px));
 
 @theme {
-  /* Only the project's own tokens are available, so stray defaults can't creep in. */
   --color-*: initial;
   --text-*: initial;
   --shadow-*: initial;
@@ -29,34 +18,29 @@
   --breakpoint-*: initial;
   --animate-*: initial;
 
-  /* Colours (original globals.css variables) */
   --color-background: #fafafa;
   --color-foreground: #1a1a1a;
-  --color-brand: #c0102a; /* --primary, mid red */
-  --color-brand-hover: #9c0d22; /* --primary-hover */
-  --color-brand-light: #fbe6e8; /* --primary-light */
-  --color-gold: #d4af37; /* --secondary, metallic gold for a cultural feel */
-  --color-gold-hover: #b8972e; /* --secondary-hover */
+  --color-brand: #c0102a;
+  --color-brand-hover: #9c0d22;
+  --color-brand-light: #fbe6e8;
+  --color-gold: #d4af37;
+  --color-gold-hover: #b8972e;
   --color-accent: #ffffff;
   --color-muted: #666666;
   --color-border: #e0e0e0;
   --color-white: #ffffff;
 
-  /* Colours that were hardcoded in the original page modules */
-  --color-blush: #ffc0c8; /* team avatar gradient */
-  --color-gold-soft: #e8cc75; /* events placeholder gradient */
-  --color-neutral-soft: #f5f5f5; /* events placeholder gradient */
+  --color-blush: #ffc0c8;
+  --color-gold-soft: #e8cc75;
+  --color-neutral-soft: #f5f5f5;
   --color-success: #1e8e3e;
   --color-success-bg: #e6f4ea;
   --color-error: #d93025;
   --color-error-bg: #fce8e6;
 
-  /* Fonts (replace next/font Inter + Outfit) */
   --font-sans: 'Inter Variable', sans-serif;
   --font-display: 'Outfit Variable', sans-serif;
 
-  /* Font sizes. No paired line-heights on purpose: the original never set
-     line-height alongside font-size, so elements keep the inherited value. */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-date: 0.9rem;
@@ -83,15 +67,13 @@
   --tracking-wider: 1px;
   --tracking-widest: 2px;
 
-  /* Radii */
-  --radius: 0.5rem; /* `rounded`, the original --radius */
+  --radius: 0.5rem;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-xl: 20px;
   --radius-hero: 100px;
   --radius-circle: 50%;
 
-  /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -99,11 +81,9 @@
   --drop-shadow-lotus: 0 10px 20px rgba(0, 0, 0, 0.2);
   --drop-shadow-lotus-sm: 0 10px 15px rgba(0, 0, 0, 0.2);
 
-  /* Layout */
   --container-site: 1200px;
   --container-narrow: 900px;
 
-  /* Motion: every original transition used the CSS `ease` keyword. */
   --default-transition-timing-function: ease;
 
   --animate-slide-up: slide-up 0.8s ease-out forwards;
@@ -156,8 +136,6 @@
   }
 }
 
-/* Fonts: latin subset only, matching next/font's `subsets: ['latin']`.
-   (The package's index.css would add every subset, and vite-react-ssg preloads every font file it finds.) */
 @font-face {
   font-family: 'Inter Variable';
   font-style: normal;

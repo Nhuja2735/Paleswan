@@ -68,4 +68,4 @@ Don't add an SPA rewrite such as `/* → /index.html`. It would serve the Home p
 
 ## Contact form
 
-The form validates input on the client and calls `submitContact()` in `src/lib/contact.ts`. That function is a stub: it logs the payload and resolves. Nothing is sent. Replace its body with a real request when an endpoint exists; the TODO there shows the expected shape.
+The form validates input on the client and calls `submitContact()` in `src/lib/contact.ts`. That function is a stub: it logs the payload and resolves. Nothing is sent. Replace its body with a real request when an endpoint exists.

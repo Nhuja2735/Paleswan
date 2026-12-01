@@ -9,11 +9,8 @@ export interface GalleryEvent {
 
 export interface TeamMember {
   id: string
-  /** Committee position, e.g. "President". */
   position: string
-  /** Person's name; leave empty until the slot is filled. */
   name: string
-  /** Optional short bio (not shown yet). */
   bio?: string
 }
 

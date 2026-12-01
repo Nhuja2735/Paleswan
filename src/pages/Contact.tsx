@@ -64,7 +64,6 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen">
-      {/* The Next.js contact page exported no metadata, so it used the site-wide title and description. */}
       <Seo path="/contact" />
       <PageHeader title="Contact Us" subtitle="We'd love to hear from you" />
 

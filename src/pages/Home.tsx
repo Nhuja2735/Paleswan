@@ -24,7 +24,6 @@ const focusAreas = [
   },
 ] as const
 
-/** Organization structured data, using only details already published on the site. */
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',

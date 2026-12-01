@@ -20,7 +20,6 @@ const barClasses = 'block h-0.75 w-6.25 bg-foreground transition-all duration-30
 
 export default function Navbar() {
   const { pathname } = useLocation()
-  // The menu belongs to the page it was opened on, so any route change closes it.
   const [openOnPath, setOpenOnPath] = useState<string | null>(null)
   const isOpen = openOnPath === pathname
   const close = () => setOpenOnPath(null)

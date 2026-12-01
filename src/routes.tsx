@@ -1,10 +1,6 @@
 import type { RouteRecord } from 'vite-react-ssg'
 import Layout from '@/components/layout/Layout'
 
-/**
- * Pages are code-split with `lazy`. vite-react-ssg resolves the matched lazy routes
- * before hydrating, so the prerendered HTML hydrates without a loading flash.
- */
 export const routes: RouteRecord[] = [
   {
     path: '/',
