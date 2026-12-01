@@ -1,3 +1,53 @@
+import { Button } from '@/components/ui/Button'
+import { Container } from '@/components/ui/Container'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { Section } from '@/components/ui/Section'
+import { team } from '@/data/team'
+
+const socialIconClasses =
+  'cursor-pointer text-xl text-muted transition-[color,scale] duration-200 hover:scale-120 hover:text-brand'
+
 export default function Team() {
-  return <h1>Team</h1>
+  return (
+    <div className="min-h-screen">
+      <PageHeader title="Meet Our Team" subtitle="The heart and soul behind Paleswan" />
+
+      <Section>
+        <Container>
+          <div className="mb-16 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-12">
+            {team.map((member) => (
+              <div
+                key={member.id}
+                className="relative rounded border border-border bg-background px-8 py-10 text-center shadow-sm transition-[translate,box-shadow] duration-300 after:absolute after:top-0 after:left-0 after:z-0 after:h-25 after:w-full after:rounded-t after:bg-accent hover:-translate-y-2.5 hover:border-brand-light hover:shadow-lg"
+              >
+                <div className="relative z-1 mx-auto mb-6 flex size-30 items-center justify-center rounded-circle border-4 border-white bg-linear-135/srgb from-brand-light to-blush shadow-md">
+                  <span className="text-7xl text-brand">👤</span>
+                </div>
+                <div className="relative z-1">
+                  <h3 className="mb-1 text-2xl text-foreground">{member.name}</h3>
+                  <p className="mb-4 text-sm font-semibold tracking-wider text-brand uppercase">{member.role}</p>
+                  <p className="mb-6 text-small leading-normal text-muted">{member.bio}</p>
+                </div>
+                <div className="relative z-1 flex justify-center gap-4 border-t border-border pt-6">
+                  <span className={socialIconClasses}>✉️</span>
+                  <span className={socialIconClasses}>🔗</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded bg-linear-135/srgb from-brand to-brand-hover px-8 py-16 text-center text-white shadow-lg">
+            <h2 className="mb-4 text-5xl">Join Our Cause</h2>
+            <p className="mb-8 text-lg opacity-90">
+              We&apos;re always looking for passionate volunteers to help us drive social transformation.
+            </p>
+            {/* A plain <a> (full page load), exactly as in the original. */}
+            <Button href="/contact" variant="inverse">
+              Become a Volunteer
+            </Button>
+          </div>
+        </Container>
+      </Section>
+    </div>
+  )
 }
