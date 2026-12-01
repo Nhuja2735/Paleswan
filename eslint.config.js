@@ -6,8 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  // TEMP: legacy Next.js sources are ignored until they are deleted in the cleanup phase.
-  globalIgnores(['dist', '.vite-react-ssg-temp', 'app', 'components']),
+  globalIgnores(['dist', '.vite-react-ssg-temp']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

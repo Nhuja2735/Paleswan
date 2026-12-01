@@ -1,7 +1,8 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { appendFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 // Pulls in vite-react-ssg's `ssgOptions` augmentation of Vite's UserConfig.
@@ -10,6 +11,32 @@ import { FALLBACK_SITE_URL, resolveSiteUrl } from './src/config/site.ts'
 
 /** Rendered under this path, then moved to dist/404.html for static hosts. */
 const NOT_FOUND_PATH = '/404'
+
+/**
+ * Makes `vite preview` behave like a static host serving the nested SSG output:
+ * /about -> dist/about/index.html, unknown routes -> dist/404.html with a 404 status.
+ */
+function staticHostPreview(): Plugin {
+  return {
+    name: 'paleswan:static-host-preview',
+    configurePreviewServer(server) {
+      const outDir = server.config.build.outDir
+      server.middlewares.use((req, res, next) => {
+        const pathname = decodeURIComponent((req.url ?? '/').split('?')[0])
+        if (req.method !== 'GET' || /\.[a-z0-9]+$/i.test(pathname)) return next()
+
+        const indexFile = join(outDir, pathname, 'index.html')
+        if (existsSync(indexFile)) {
+          req.url = join(pathname, 'index.html')
+          return next()
+        }
+        res.statusCode = 404
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(readFileSync(join(outDir, '404.html')))
+      })
+    },
+  }
+}
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
@@ -28,7 +55,10 @@ export default defineConfig(({ command, mode }) => {
   let sitemapPaths: string[] = []
 
   return {
-    plugins: [react(), tailwindcss()],
+    // Every route is a real prerendered HTML file, so no SPA index.html fallback:
+    // `vite preview` then serves /about from dist/about/index.html.
+    appType: 'mpa',
+    plugins: [react(), tailwindcss(), staticHostPreview()],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
