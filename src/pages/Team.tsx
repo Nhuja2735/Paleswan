@@ -5,8 +5,9 @@ import { Section } from '@/components/ui/Section'
 import { Seo } from '@/components/ui/Seo'
 import { team } from '@/data/team'
 
-const socialIconClasses =
-  'cursor-pointer text-xl text-muted transition-[color,scale] duration-200 hover:scale-120 hover:text-brand'
+// Mail/link icons are hidden for now; restore together with the commented-out block below.
+// const socialIconClasses =
+//   'cursor-pointer text-xl text-muted transition-[color,scale] duration-200 hover:scale-120 hover:text-brand'
 
 export default function Team() {
   return (
@@ -26,14 +27,19 @@ export default function Team() {
                   <span className="text-7xl text-brand">👤</span>
                 </div>
                 <div className="relative z-1">
-                  <h3 className="mb-1 text-2xl text-foreground">{member.name}</h3>
-                  <p className="mb-4 text-sm font-semibold tracking-wider text-brand uppercase">{member.role}</p>
-                  <p className="mb-6 text-small leading-normal text-muted">{member.bio}</p>
+                  {/* Until a name is filled in, the position is the card heading. */}
+                  <h3 className="mb-1 text-2xl text-foreground">{member.name || member.position}</h3>
+                  {member.name && (
+                    <p className="mb-4 text-sm font-semibold tracking-wider text-brand uppercase">{member.position}</p>
+                  )}
+                  {member.bio && <p className="mb-6 text-small leading-normal text-muted">{member.bio}</p>}
                 </div>
+                {/* Mail/link icons hidden for now.
                 <div className="relative z-1 flex justify-center gap-4 border-t border-border pt-6">
                   <span className={socialIconClasses}>✉️</span>
                   <span className={socialIconClasses}>🔗</span>
                 </div>
+                */}
               </div>
             ))}
           </div>
